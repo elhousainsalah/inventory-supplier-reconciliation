@@ -11,6 +11,18 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+| | Real project | This demo |
+|---|---|---|
+| Products | 3K+ | 30 |
+| Supplier accounts | 24 | 4 |
+| Supply invoices | 37 | 60 supply lines |
+| Payments to suppliers | 41 | 10 |
+| Daily shop shift records | 3 months, one row per day | 120 POS sales |
+
+<sub>Real figures are counts only, from the client's sheets and my CV. No amounts, prices or names are shared.</sub>
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
@@ -31,9 +43,9 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 ## Results
 
-- **Systems built for 3K+ products and 23 supplier accounts.**
+- **Systems built for 3K+ products and 24 supplier accounts.**
 
-<sub>From my CV: scale of the real system.</sub>
+<sub>Scale of the real system, from my CV and the client's sheets.</sub>
 
 ## How it works
 

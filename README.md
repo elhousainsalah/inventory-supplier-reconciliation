@@ -28,7 +28,7 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 | | |
 |---|---|
-| **Role** | Designed and built the linked sheets on my own as a freelance project |
+| **Role** | Designed and built the linked sheets on my own as a freelance project. The business pays the suppliers; I track what each supplier delivered and was paid, and reconcile the balance |
 | **Client** | A perfume retail business with a shop, an online team and 24 supplier accounts |
 | **Timeline** | About two weeks of work spread over separate sessions, closed in September 2026 (the date is when the last task was done), with the daily shift sheet running from October 2026 |
 | **What it covers** | Stock from POS sales and supplies, supplier invoices, payments and returns, partner consignment sales and daily cash |

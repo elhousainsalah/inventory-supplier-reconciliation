@@ -13,7 +13,7 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
@@ -50,13 +50,13 @@ flowchart LR
 
 | Tab / File | What it holds |
 |---|---|
-| Supplier_Balance | Goods received, returns, payments and outstanding balance per supplier |
-| Stock | Current stock and alert per product |
 | Products | SKU, brand, size, supplier, cost, price and minimum stock |
 | Supplies | Supplier invoices line by line |
 | POS_Sales | Sales from the point of sale |
 | Supplier_Returns | Goods returned to suppliers |
 | Supplier_Payments | Payments made to suppliers |
+| Stock | Current stock and alert per product |
+| Supplier_Balance | Goods received, returns, payments and outstanding balance per supplier |
 
 ## Preview
 
@@ -67,6 +67,52 @@ flowchart LR
 **Current stock with Reorder and Check data alerts**
 
 <img src="assets/stock.png" alt="Current stock with Reorder and Check data alerts" width="100%">
+
+## Walkthrough: every tab in order
+
+The same order the work is done in. All data is made up.
+
+**1. Products**
+
+The product master: SKU, brand, size, supplier, cost, selling price and minimum stock. Brand and supplier are coloured dropdowns.
+
+<img src="assets/walkthrough/01-products.png" alt="1. Products" width="100%">
+
+**2. Supplies**
+
+Every supplier invoice line: date, invoice number, supplier, SKU, quantity and cost.
+
+<img src="assets/walkthrough/02-supplies.png" alt="2. Supplies" width="100%">
+
+**3. POS sales**
+
+Sales exported from the point-of-sale system, one line per receipt item.
+
+<img src="assets/walkthrough/03-pos-sales.png" alt="3. POS sales" width="100%">
+
+**4. Supplier returns**
+
+Items sent back to suppliers, with their value.
+
+<img src="assets/walkthrough/04-supplier-returns.png" alt="4. Supplier returns" width="100%">
+
+**5. Supplier payments**
+
+Payments to each supplier, with the payment method as a coloured dropdown.
+
+<img src="assets/walkthrough/05-supplier-payments.png" alt="5. Supplier payments" width="100%">
+
+**6. Stock**
+
+Received minus sold minus returned gives current stock. The alert shows OK, Reorder when stock is under the minimum, or Check data when stock goes below zero.
+
+<img src="assets/walkthrough/06-stock.png" alt="6. Stock" width="100%">
+
+**7. Supplier balance**
+
+Goods received, returns and payments per supplier, giving the balance still owed.
+
+<img src="assets/walkthrough/07-supplier-balance.png" alt="7. Supplier balance" width="100%">
 
 ## How I built it
 

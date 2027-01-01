@@ -30,7 +30,7 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 |---|---|
 | **Role** | Designed and built the linked sheets on my own as a freelance project |
 | **Client** | A perfume retail business with a shop, an online team and 24 supplier accounts |
-| **Timeline** | Built in September 2026, with the daily shift sheet running from October 2026 |
+| **Timeline** | Closed in September 2026 (the date is when the last task was done), with the daily shift sheet running from October 2026 |
 | **What it covers** | Stock from POS sales and supplies, supplier invoices, payments and returns, partner consignment sales and daily cash |
 | **Quality checks** | Each supplier balance is worked out from invoices, payments and returns, so any gap shows up instead of being hidden in one total |
 | **Used by** | The shop team for daily cash and stock, and the owner for supplier balances |

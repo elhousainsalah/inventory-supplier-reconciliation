@@ -15,14 +15,13 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 | | Real project | This demo |
 |---|---|---|
-| Products | 3K+ | 30 |
-| Supplier accounts | 24 | 4 |
-| Supply invoices | 37 | 60 supply lines |
-| Payments to suppliers | 41 | 10 |
-| Daily shop shift records | 3 months, one row per day | 120 POS sales |
+| Products | 3K+ | 50 |
+| Supplier accounts | 24 | 10 |
+| Supply invoices | 37 | 100 supply lines |
+| Payments to suppliers | 41 | 20 |
+| Daily shop shift records | 3 months, one row per day | 100 POS sales |
 
 <sub>Real figures are counts only, from the client's sheets and my CV. No amounts, prices or names are shared.</sub>
-
 
 ### Project details
 
@@ -38,21 +37,56 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- Stock, sales and supplier accounts lived in separate files.
-- Nobody could say how much of a product was left or when to reorder it.
-- Supplier balances had to be worked out by hand from invoices, returns and payments.
+A perfume retailer with 3K+ products and 24 supplier accounts kept stock, shop sales and supplier accounts in separate files. Nobody could say how much of a product was left or when to reorder it, and working out what was owed to each supplier took a full day by hand.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Stock, sales and supplier accounts in separate files. | Stock always current from purchases, sales and returns. |
-| No answer to how much stock is left or when to reorder. | Reorder alerts before a product runs out. |
-| Supplier balances worked out by hand. | Each supplier's balance ready at any moment. |
+1. How much of each product is in stock right now?
+2. Which products need to be reordered before they run out?
+3. What did each supplier deliver, what was sent back, and what was paid?
+4. How much does the business owe each supplier, and does any supplier owe the business?
+5. How can the owner trust the balance without redoing it by hand?
+
+## How each question is answered
+
+### 1. How much of each product is in stock right now?
+
+Current stock is worked out for every SKU as received from suppliers - sold at the point of sale - returned to suppliers, so it updates the moment a new line is added.
+
+- **This demo:** 50 products from 10 brands, fed by 100 supply lines, 100 POS sales and 10 returns.
+- **Where in the sheet:** `Stock`
+
+### 2. Which products need to be reordered before they run out?
+
+Each product has a minimum stock level. The alert shows Reorder when stock falls under it, and Check data if stock ever goes below zero.
+
+- **This demo:** 23 of 50 products flagged for reorder, 27 OK.
+- **Where in the sheet:** `Stock` · `Products`
+
+### 3. What did each supplier deliver, what was sent back, and what was paid?
+
+Supplier invoices, returns and payments each sit in their own list with the supplier as a dropdown, so every figure can be traced to a line.
+
+- **This demo:** 928,500 received from 10 suppliers, 9,950 returned and 690,000 paid in 20 payments.
+- **Where in the sheet:** `Supplies` · `Supplier_Returns` · `Supplier_Payments`
+
+### 4. How much does the business owe each supplier, and does any supplier owe the business?
+
+Balance = goods received - returns - payments for each supplier, with a status of We owe supplier or Supplier owes us.
+
+- **This demo:** 228,550 still owed in total; 7 suppliers are owed money and 3 owe the business.
+- **Where in the sheet:** `Supplier_Balance`
+
+### 5. How can the owner trust the balance without redoing it by hand?
+
+Nothing is typed into the balance: every number is a formula over the invoice, payment and return lines, so any gap shows up instead of hiding in one total.
+
+- **Real project:** working out supplier balances and checking the cash went from a full day to about an hour.
+- **Where in the sheet:** `Supplier_Balance`
 
 ## Results
 
@@ -151,12 +185,6 @@ Goods received, returns and payments per supplier, giving the balance still owed
 | **6** | Reconciled each supplier: goods received - returns - payments = outstanding balance | SUMIF |
 | **7** | Built lists such as products to reorder that update by themselves | FILTER, LAMBDA |
 
-## Outcome
-
-- Stock for every product is always current.
-- Products to reorder show up before they run out.
-- Each supplier's balance is ready at any moment, with every invoice and payment behind it.
-
 ## Key formulas
 
 ```
@@ -174,7 +202,11 @@ The live system also covered partner consignment sales and daily cash; this demo
 
 ## Try the sample
 
-Download [`sample/inventory_supplier_sample.xlsx`](sample/inventory_supplier_sample.xlsx): 30 products, 4 suppliers, 60 supply lines, 120 sales.
+Download [`sample/inventory_supplier_sample.xlsx`](sample/inventory_supplier_sample.xlsx): 50 products, 10 suppliers, 100 supply lines, 100 POS sales, 10 returns and 20 payments.
+
+## Keywords
+
+`inventory management` · `stock control` · `reorder point` · `supplier reconciliation` · `accounts payable` · `POS sales` · `retail operations` · `vendor balance` · `Google Sheets` · `Excel`
 
 ## Skill this project added
 

@@ -23,6 +23,18 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 <sub>Real figures are counts only, from the client's sheets and my CV. No amounts, prices or names are shared.</sub>
 
+
+### Project details
+
+| | |
+|---|---|
+| **Role** | Designed and built the linked sheets on my own as a freelance project |
+| **Client** | A perfume retail business with a shop, an online team and 24 supplier accounts |
+| **Timeline** | Built in September 2026, with the daily shift sheet running from October 2026 |
+| **What it covers** | Stock from POS sales and supplies, supplier invoices, payments and returns, partner consignment sales and daily cash |
+| **Quality checks** | Each supplier balance is worked out from invoices, payments and returns, so any gap shows up instead of being hidden in one total |
+| **Used by** | The shop team for daily cash and stock, and the owner for supplier balances |
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)

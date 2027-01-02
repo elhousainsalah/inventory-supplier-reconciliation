@@ -11,6 +11,9 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/inventory/) · [Try it yourself](https://elhousainsalah.github.io/p/inventory/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1mbPioJqo7wtDONq6HN9UkipLaubRoXEDuT3Wxg5EPCM/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1mbPioJqo7wtDONq6HN9UkipLaubRoXEDuT3Wxg5EPCM/copy)
+
 ### Real project vs this demo
 
 | | Real project | This demo |
@@ -37,7 +40,7 @@ A linked system that keeps stock up to date from purchases and sales, warns when
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [Results](#results) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -185,30 +188,72 @@ Goods received, returns and payments per supplier, giving the balance still owed
 | **6** | Reconciled each supplier: goods received - returns - payments = outstanding balance | SUMIF |
 | **7** | Built lists such as products to reorder that update by themselves | FILTER, LAMBDA |
 
-## Key formulas
+## All formulas
 
-```
-Received          =SUMIF(Supplies!D:D,A2,Supplies!E:E)
-Current stock     =C2-D2-E2
-Alert             =IF(F2<0,"Check data",IF(F2<=G2,"Reorder","OK"))
-Products to reorder (Google Sheets)  =FILTER(Stock!A2:B,Stock!H2:H="Reorder")
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `Formulas` tab.
 
-The live system also covered partner consignment sales and daily cash; this demo focuses on stock and supplier reconciliation.
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | Supplies | C | Supplier | `=VLOOKUP(D2,Products!$A:$E,5,FALSE)` | Brings the product's supplier from Products by SKU. |
+| 2 | Supplies | F | Unit Cost | `=VLOOKUP(D2,Products!$A:$F,6,FALSE)` | Brings the product's unit cost. |
+| 3 | Supplies | G | Line Total | `=E2*F2` | Quantity x unit cost. |
+| 4 | POS_Sales | E | Unit Price | `=VLOOKUP(C2,Products!$A:$G,7,FALSE)` | Brings the product's selling price. |
+| 5 | POS_Sales | F | Line Total | `=D2*E2` | Quantity x unit price. |
+| 6 | Supplier_Returns | B | Supplier | `=VLOOKUP(C2,Products!$A:$E,5,FALSE)` | Brings the supplier of the returned product. |
+| 7 | Supplier_Returns | E | Value | `=D2*VLOOKUP(C2,Products!$A:$F,6,FALSE)` | Returned quantity x unit cost. |
+| 8 | Stock | B | Product | `=VLOOKUP(A2,Products!$A:$B,2,FALSE)` | Brings the product name by SKU. |
+| 9 | Stock | C | Received | `=SUMIF(Supplies!D:D,A2,Supplies!E:E)` | Adds every quantity received from suppliers. |
+| 10 | Stock | D | Sold (POS) | `=SUMIF(POS_Sales!C:C,A2,POS_Sales!D:D)` | Adds every quantity sold at the point of sale. |
+| 11 | Stock | E | Returned to Supplier | `=SUMIF(Supplier_Returns!C:C,A2,Supplier_Returns!D:D)` | Adds every quantity sent back to suppliers. |
+| 12 | Stock | F | Current Stock | `=C2-D2-E2` | Received - sold - returned. |
+| 13 | Stock | G | Min Stock | `=VLOOKUP(A2,Products!$A:$H,8,FALSE)` | Brings the minimum stock level from Products. |
+| 14 | Stock | H | Alert | `=IF(F2<0,"Check data",IF(F2<=G2,"Reorder","OK"))` | Check data if stock is below zero, Reorder at or under the minimum, otherwise OK. |
+| 15 | Supplier_Balance | B | Goods Received | `=SUMIF(Supplies!C:C,A2,Supplies!G:G)` | Adds the value of everything received from the supplier. |
+| 16 | Supplier_Balance | C | Returns | `=SUMIF(Supplier_Returns!B:B,A2,Supplier_Returns!E:E)` | Adds the value of everything sent back to the supplier. |
+| 17 | Supplier_Balance | D | Payments | `=SUMIF(Supplier_Payments!B:B,A2,Supplier_Payments!C:C)` | Adds every payment made to the supplier. |
+| 18 | Supplier_Balance | E | Outstanding Balance | `=B2-C2-D2` | Goods received - returns - payments. |
+| 19 | Supplier_Balance | F | Status | `=IF(E2>0,"We owe supplier",IF(E2<0,"Supplier owes us","Settled"))` | We owe supplier, Supplier owes us or Settled, from the balance sign. |
+| 20 | Supplier_Balance | Totals row | Totals | `=SUM(B2:B11)` | Total for each column across all suppliers. |
 
 ## Tools used
 
 `Google Sheets` · `SUMIF` · `FILTER` · `LAMBDA` · `VLOOKUP` · `Conditional formatting`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/inventory_supplier_sample.xlsx`](sample/inventory_supplier_sample.xlsx): 50 products, 10 suppliers, 100 supply lines, 100 POS sales, 10 returns and 20 payments.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/inventory/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/inventory/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1mbPioJqo7wtDONq6HN9UkipLaubRoXEDuT3Wxg5EPCM/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1mbPioJqo7wtDONq6HN9UkipLaubRoXEDuT3Wxg5EPCM/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/inventory-supplier-reconciliation/raw/main/sample/inventory_supplier_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `Products` | 50 products with a minimum stock level |
+| `Supplies` | 100 supply lines, Jul to Aug 2026 |
+| `POS_Sales` | 100 receipts from the shop system, Aug to Sep 2026 |
+| `Supplier_Returns` | 10 returns to suppliers, Sep 2026 |
+| `Supplier_Payments` | 20 payments, Aug to Sep 2026 |
+| `Stock` | Stock on hand for the 50 products |
+| `Supplier_Balance` | What is owed to each of 10 suppliers, with a total |
+
+## Limits
+
+- Stock is only as right as the supplies, returns and sales entered. A supply that was never entered shows as a stock gap.
+- Supplier balances cover supplies, returns and payments in the sheet. A discount agreed outside the sheet has to be entered by hand.
+- It tracks one shop. Several branches would need a branch column on every tab.
 
 ## Keywords
 
 `inventory management` · `stock control` · `reorder point` · `supplier reconciliation` · `accounts payable` · `POS sales` · `retail operations` · `vendor balance` · `Google Sheets` · `Excel`
 
-## Skill this project added
+## What I learned
 
 Connecting purchases, sales, returns and payments into one system that updates itself.
 
